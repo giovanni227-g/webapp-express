@@ -23,3 +23,12 @@ model Service {
   category    Category @relation(fields: [categoryId], references: [id])
   createdAt   DateTime @default(now())
 }
+
+model Client {
+  id        Int      @id @default(autoincrement())
+  name      String
+  surname   String
+  cellular  String?  @unique
+  note      String?  @db.Text
+  createdAt DateTime @default(now())
+}

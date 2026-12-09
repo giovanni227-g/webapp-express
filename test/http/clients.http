@@ -1,0 +1,8 @@
+### Elenco Clienti
+GET http://localhost:3000/api/clients
+
+### Dettaglio Cliente
+GET http://localhost:3000/api/clients/61
+
+### Cliente Insesistente
+GET http://localhost:3000/api/clients/9999
