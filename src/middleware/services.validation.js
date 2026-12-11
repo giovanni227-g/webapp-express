@@ -22,7 +22,7 @@ export function validateService(req, res, next) {
   }
   if (typeof req.body.name !== 'string' || req.body.name.trim() === '') {
     return res.status(400).json({
-      error: 'Il name è obbligatorio'
+      error: 'Il nome è obbligatorio'
     })
   }
   next()

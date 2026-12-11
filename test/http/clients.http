@@ -6,3 +6,44 @@ GET http://localhost:3000/api/clients/61
 
 ### Cliente Insesistente
 GET http://localhost:3000/api/clients/9999
+
+### Cliente Aggiunto
+POST http://localhost:3000/api/clients
+Content-Type: application/json
+
+{
+  "name": "Annamssria",
+  "surname": "Mevi",
+  "cellular": " 15558422269",
+  "note": " "
+}
+
+### Cliente Aggiornato
+PATCH http://localhost:3000/api/clients/77
+Content-Type: application/json
+
+{ "name" : "Anna",
+  "cellular": "333111242" }
+
+### Aggiorna cliente valido
+PATCH http://localhost:3000/api/clients/77
+Content-Type: application/json
+
+{ "name" : " ",
+"surname": "",
+  "cellular": "333111242" }
+
+### Aggiorna cliente inesistente
+PATCH http://localhost:3000/api/clients/9999
+Content-Type: application/json
+
+{
+  "name" : "Anna"
+}
+
+### Elimina Cliente
+DELETE http://localhost:3000/api/clients/81
+
+
+### Elimina cliente inesistente
+DELETE http://localhost:3000/api/clients/9999

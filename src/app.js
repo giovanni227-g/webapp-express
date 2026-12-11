@@ -26,7 +26,12 @@ app.use((req, res) => {
 app.use((err, req, res, next) => {
   if (err.code === 'P2025') {
     return res.status(404).json({
-      error: 'Servizio non trovato'
+      error: 'Servizio o Cliente non trovato'
+    })
+  }
+  if (err.code === 'P2002') {
+    return res.status(409).json({
+      error: 'Già esistente'
     })
   }
   // Verifica se il formato JSON è valido, in alternativa dà codice errore corretto: 400 e non 500
