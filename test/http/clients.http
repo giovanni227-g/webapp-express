@@ -47,3 +47,28 @@ DELETE http://localhost:3000/api/clients/81
 
 ### Elimina cliente inesistente
 DELETE http://localhost:3000/api/clients/9999
+
+### Aggiorna cliente senza autorizzazione
+PATCH http://localhost:3000/api/clients/69
+
+
+### Cliente Aggiunto
+POST http://localhost:3000/api/clients
+Content-Type: application/json
+Authorization: Bearer <token>
+
+{
+  "name": "Giulia",
+  "surname": "Ferrante",
+  "cellular": "3331234567"
+}
+
+### Cliente Aggiunto ma senza autorizzazione
+POST http://localhost:3000/api/clients
+Content-Type: application/json
+
+{
+  "name": "Giulia",
+  "surname": "Ferrante",
+  "cellular": "3331234567"
+}

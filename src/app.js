@@ -40,6 +40,18 @@ app.use((err, req, res, next) => {
       error: 'Formato JSON non valido'
     })
   }
+  if (err.status === 401) {
+    // Se il token JWT non è valido o mancante, restituisce 401
+    return res.status(401).json({
+      error: 'Non autenticato'
+    })
+  }
+  if (err.status === 403) {
+    // Se l'utente non è il proprietario, restituisce 403
+    return res.status(403).json({
+      error: 'Non autorizzato'
+    })
+  }
   return res.status(500).json({
     error: 'Errore interno del server'
   })
